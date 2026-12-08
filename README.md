@@ -1,6 +1,6 @@
-# MC 爆款短剧工厂 · 团队私有插件仓库（v5.2）
+# MC 爆款短剧工厂 · 团队私有插件仓库（v5.3）
 
-> 本仓库封装了 **《我的世界》30 秒竖屏 YouTube Shorts 原创爆款剧本创作规范** 与 **豆包 Seedance 2.5 强直出提示词技能（`short-drama-factory` v5.2）**，支持 **私有白名单授权使用** 与 **Git 协同进化更新**。
+> 本仓库封装了 **《我的世界》30 秒竖屏 YouTube Shorts 原创爆款剧本创作规范** 与 **豆包 Seedance 2.5 强直出提示词技能（`short-drama-factory` v5.3）**，支持 **私有白名单授权使用** 与 **Git 协同进化更新**。
 
 ---
 
@@ -12,12 +12,12 @@ mc-short-drama-factory/
 ├── .gitignore                       # 自动屏蔽 key.txt 密钥、日志与缓存
 ├── update.bat                       # Windows 使用者双击 1 秒同步最新版脚本
 ├── rules/
-│   └── AGENTS.md                    # 插件激活后自动注入的 v5.2 工作区规则
+│   └── AGENTS.md                    # 插件激活后自动注入的 v5.3 工作区规则
 ├── skills/
-│   └── short-drama-factory/         # v5.2 完整技能、骨架与 check_prompt.py 校验脚本
+│   └── short-drama-factory/         # v5.3 完整技能、骨架与 check_prompt.py 校验脚本
 ├── docs/
-│   └── 原创爆款剧本创作规范.md         # 完整方法论、三赛道矩阵与 MC 原生喜剧动作库
-└── examples/                        # S 级三赛道标杆样片（纯剧本 + 过检提示词）
+│   └── 原创爆款剧本创作规范.md         # 完整方法论、双引擎矩阵与 MC 原生喜剧动作库
+└── examples/                        # S 级双引擎标杆样片（纯剧本 + 过检提示词）
 ```
 
 ---
