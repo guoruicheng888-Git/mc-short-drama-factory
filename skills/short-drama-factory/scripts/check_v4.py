@@ -194,7 +194,7 @@ def check_v41_text(text, label=""):
         fail(msgs, "字幕清单", "文末未解析到 `ENGLISH TEXT（颜色）` 字幕清单")
     else:
         if len(sub_sentences) < 4 or len(sub_sentences) > 16:
-            fail(msgs, "句数", "字幕句数 %d 句，超出范围（推荐 6–14 句）" % len(sub_sentences))
+            fail(msgs, "句数", "字幕句数 %d 句，超出范围（推荐赛道A 6–12 句 / 赛道B·C 4–8 句，允许 4–16 句）" % len(sub_sentences))
         if total_words > 48:
             fail(msgs, "词数", "总词数 %d 词，超过 v4.3 上限 48 词" % total_words)
 
@@ -220,7 +220,7 @@ def check_v41_text(text, label=""):
 
     nf = sum(1 for m in msgs if m[0] == "FAIL")
     nw = sum(1 for m in msgs if m[0] == "WARN")
-    print("模式：v5.1 MC 官方预告片 S级品控+冲80%停留率校验")
+    print("模式：v5.2 MC 官方预告片 三赛道矩阵+极简视觉流校验")
     if label:
         print("文件：%s" % label)
     print("字符数：%d（推荐 1400–2400，上限 3000）｜字幕：%d 句 / %d 词" % (
