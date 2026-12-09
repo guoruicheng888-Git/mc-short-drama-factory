@@ -199,18 +199,18 @@ def check_v41_text(text, label=""):
     else:
         if len(sub_sentences) < 4 or len(sub_sentences) > 16:
             fail(msgs, "句数", "字幕句数 %d 句，超出范围（推荐赛道A 6–12 句 / 赛道B 4–8 句，允许 4–16 句）" % len(sub_sentences))
-        if total_words > 48:
-            fail(msgs, "词数", "总词数 %d 词，超过 v4.3 上限 48 词" % total_words)
+        if total_words > 80:
+            fail(msgs, "词数", "总词数 %d 词，超过 v5.5 上限 80 词" % total_words)
 
         first_sub_pos = text.find(sub_sentences[0] + "（")
         narrative_part = text[:first_sub_pos] if first_sub_pos > 0 else text
 
         for idx, (sent, col) in enumerate(zip(sub_sentences, sub_colors)):
             wc = len(sent.split())
-            if wc > 8:
-                fail(msgs, "单句过长", "第 %d 句「%s」共 %d 词（硬上限 8 词，建议 ≤6 词）" % (idx + 1, sent, wc))
-            elif wc > 6:
-                warn(msgs, "单句偏长", "第 %d 句「%s」共 %d 词（推荐 ≤6 词）" % (idx + 1, sent, wc))
+            if wc > 12:
+                fail(msgs, "单句过长", "第 %d 句「%s」共 %d 词（硬上限 12 词，建议 ≤10 词）" % (idx + 1, sent, wc))
+            elif wc > 10:
+                warn(msgs, "单句偏长", "第 %d 句「%s」共 %d 词（推荐 ≤10 词）" % (idx + 1, sent, wc))
             expect_c = COLORS[idx % 7]
             if col != expect_c:
                 fail(msgs, "字幕配色", "第 %d 句「%s」用了 %s，应为 %s（首句红七色循环）" % (idx + 1, sent, col, expect_c))
@@ -224,7 +224,7 @@ def check_v41_text(text, label=""):
 
     nf = sum(1 for m in msgs if m[0] == "FAIL")
     nw = sum(1 for m in msgs if m[0] == "WARN")
-    print("模式：v5.4 MC 官方预告片 双引擎矩阵+差异化镜头语言校验")
+    print("模式：v5.5 MC 官方预告片 深度玩家共鸣+差异化镜头语言校验")
     if label:
         print("文件：%s" % label)
     print("字符数：%d（推荐 1400–2400，上限 3000）｜字幕：%d 句 / %d 词" % (
