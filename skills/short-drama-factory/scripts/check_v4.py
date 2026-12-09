@@ -164,16 +164,20 @@ def check_v41_text(text, label=""):
     if "真实皮肤" not in text:
         fail(msgs, "压真人感", "缺少「真实皮肤」禁令")
 
-    # 5. 规格与节奏节点（v4.6：自然定格结束，严禁黑屏/黑幕）
+    # 5. 规格与节奏节点（v5.4：多样运镜 + 禁比赞模板 + 自然定格结束）
     if "9:16" not in text or "30 秒" not in text:
         fail(msgs, "规格", "缺少「9:16」或「30 秒」声明")
-    if "一镜到底" not in text and "横移" not in text:
-        warn(msgs, "镜头调度", "建议自然写入一处「一镜到底/横移」强化爆点连续性")
+    cam_moves = ("仰拍", "俯拍", "俯视", "环绕", "甩镜", "推近", "拉远", "拉升", "跟拍", "低角", "推进", "一镜到底", "横移")
+    if not any(cm in text for cm in cam_moves):
+        warn(msgs, "镜头调度", "建议自然写入 1–2 种差异化动态运镜（如低角仰拍、环绕甩背、高空俯拍拉升、甩镜对切、大幅拉远）")
     if "定格" not in text:
         fail(msgs, "收尾", "缺少「定格」收尾动作")
     black_scan = re.sub(r"(?:不要|不切|不用|不带|不加|严禁)[^，。；\n]*?(?:黑屏|黑幕)", "", text)
     if re.search(r"硬切黑屏|切黑屏|黑屏结束|黑幕|黑屏", black_scan):
         fail(msgs, "结尾禁黑屏", "v4.6 取消结尾黑屏/黑幕，请改为在明亮画面自然定格直接结束")
+    thumbs_scan = re.sub(r"(?:严禁|禁止|不要|不许|绝不)[^，。；\n]*?(?:比赞|竖起?大?拇指|竖起长方块拇指)", "", text)
+    if re.search(r"比赞|竖起?大?拇指|竖起长方块拇指", thumbs_scan):
+        fail(msgs, "禁模板收尾", "v5.4 严禁使用「比赞/竖大拇指」模板动作，请改为剧情定制化差异收尾")
     if re.search(r"开场阳光(?:明媚|耀眼|灿烂)", text):
         warn(msgs, "慢起手提醒", "v5.0 建议改为「第0秒零铺垫瞬间切入爆发动作最高潮」，避免前0.5秒静态起手拉低停留率")
 
@@ -220,7 +224,7 @@ def check_v41_text(text, label=""):
 
     nf = sum(1 for m in msgs if m[0] == "FAIL")
     nw = sum(1 for m in msgs if m[0] == "WARN")
-    print("模式：v5.3 MC 官方预告片 双引擎矩阵校验")
+    print("模式：v5.4 MC 官方预告片 双引擎矩阵+差异化镜头语言校验")
     if label:
         print("文件：%s" % label)
     print("字符数：%d（推荐 1400–2400，上限 3000）｜字幕：%d 句 / %d 词" % (
